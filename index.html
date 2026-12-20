@@ -1,4 +1,6 @@
-<!DOCTYPE html>
+from pathlib import Path
+
+html = r'''<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -88,4 +90,7 @@ document.querySelectorAll("[data-filter]").forEach(el=>el.addEventListener("clic
 document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();notifyMsg("demo");e.target.reset()});
 renderProducts();applyLanguage("ar");
 </script>
-</body></html>
+</body></html>'''
+path = Path("/mnt/data/BN-ALI-World-Experience.html")
+path.write_text(html, encoding="utf-8")
+print(f"Created: {path.name} — {path.stat().st_size:,} bytes")
